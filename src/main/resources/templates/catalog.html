@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Khám phá sách')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <section class="hero">
+        <div><p class="eyebrow">BOOKSTORE / SÁCH CHUYÊN NGÀNH</p>
+            <h1>Thêm một cuốn sách.<br>Mở thêm một góc nhìn.</h1>
+            <p>Tìm những cuốn sách đồng hành cùng việc học và thực hành của bạn.</p></div>
+        <div class="hero-mark" aria-hidden="true">Đọc.<br>Hiểu.<br>Thực hành.</div>
+    </section>
+    <section class="toolbar"><h2>Khám phá tủ sách</h2>
+        <form action="/" method="get"><input aria-label="Tìm tên sách hoặc tác giả" name="q" th:value="${q}"
+                                             placeholder="Tên sách hoặc tác giả">
+            <button>Tìm sách</button>
+        </form>
+    </section>
+    <p th:if="${#lists.isEmpty(books)}" class="notice">Chưa tìm thấy sách phù hợp. Hãy thử từ khóa khác.</p>
+    <div class="grid">
+        <article class="card" th:each="book : ${books}"><a class="cover" th:href="@{/books/{id}(id=${book.id})}"><small>BOOKSTORE
+            / HỌC &amp; THỰC HÀNH</small><strong th:text="${book.name}"></strong><span th:text="${book.author}"></span></a>
+            <div class="card-body"><h3><a th:href="@{/books/{id}(id=${book.id})}" th:text="${book.name}"></a></h3>
+                <p th:text="${book.author}"></p>
+                <div class="price-row"><strong
+                        th:text="${#numbers.formatDecimal(book.price.number, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></strong><span
+                        th:text="'Còn ' + ${inventory.findByProduct(book).get().quantity.amount} + ' cuốn'"></span>
+                </div>
+                <form th:action="@{/cart/add}" method="post"><input type="hidden" name="id" th:value="${book.id}">
+                    <button class="wide"
+                            th:disabled="${inventory.findByProduct(book).get().quantity.isZeroOrNegative()}">Thêm vào
+                        giỏ
+                    </button>
+                </form>
+            </div>
+        </article>
+    </div>
+    <footer>BookStore · Sách cho hành trình học tập</footer>
+</main>
+</body>
+</html>

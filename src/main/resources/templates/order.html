@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Xác nhận đơn hàng')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main>
+    <section class="confirmation"><p class="eyebrow">CẢM ƠN BẠN ĐÃ CHỌN BOOKSTORE</p>
+        <h1>Đặt hàng thành công</h1>
+        <p>Đơn hàng demo đã hoàn tất và tồn kho đã được cập nhật.</p>
+        <p>Mã đơn</p><code th:text="${order.id}"></code>
+        <p th:text="'Trạng thái · ' + ${order.orderStatus}"></p>
+        <table>
+            <thead>
+            <tr>
+                <th>Sách</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="line : ${lines}">
+                <td th:text="${line.productName}"></td>
+                <td th:text="${line.quantity.amount}"></td>
+                <td th:text="${#numbers.formatDecimal(line.price.number, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></td>
+            </tr>
+            </tbody>
+        </table>
+        <h2 th:text="'Tổng tiền · ' + ${#numbers.formatDecimal(total.number, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></h2><a
+                class="button" href="/">Về catalog</a></section>
+</main>
+</body>
+</html>
+

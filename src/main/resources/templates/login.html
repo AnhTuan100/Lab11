@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Đăng nhập')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main class="login-page">
+    <section class="login-card" aria-labelledby="login-title">
+        <h1 id="login-title">Đăng nhập</h1>
+        <p class="login-intro">Tiếp tục với giỏ sách của bạn và xác nhận đặt hàng.</p>
+
+        <p th:if="${param.error}" class="notice error" role="alert">
+            Tên đăng nhập hoặc mật khẩu chưa đúng. Vui lòng thử lại.
+        </p>
+        <p th:if="${param.logout}" class="notice" role="status">Bạn đã đăng xuất thành công.</p>
+
+        <form class="login-form" th:action="@{/login}" method="post">
+            <div>
+                <label for="username">Tên đăng nhập</label>
+                <input id="username" name="username" type="text" autocomplete="username"
+                       placeholder="Nhập tên đăng nhập" required autofocus>
+            </div>
+            <div>
+                <label for="password">Mật khẩu</label>
+                <input id="password" name="password" type="password" autocomplete="current-password"
+                       placeholder="Nhập mật khẩu" required>
+            </div>
+            <button type="submit" class="wide">Đăng nhập</button>
+        </form>
+
+        <aside class="login-demo" aria-label="Tài khoản dùng thử">
+            <strong>Tài khoản dùng thử</strong>
+            <dl>
+                <div><dt>Tên đăng nhập</dt><dd>student</dd></div>
+                <div><dt>Mật khẩu</dt><dd>Bookstore123!</dd></div>
+            </dl>
+        </aside>
+        <a class="login-back" href="/">Tiếp tục khám phá sách</a>
+    </section>
+</main>
+</body>
+</html>

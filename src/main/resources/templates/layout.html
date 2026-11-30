@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · BookStore'"></title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header th:fragment="header"><a class="brand" href="/">BookStore<span>Tủ sách của bạn</span></a>
+    <nav><a href="/">Khám phá sách</a><a href="/cart">Giỏ hàng</a><a th:unless="${signedIn}" href="/login">Đăng nhập</a>
+        <form th:if="${signedIn}" action="/logout" th:action="@{/logout}" method="post">
+            <button class="link">Đăng xuất</button>
+        </form>
+    </nav>
+</header>
+</body>
+</html>
+

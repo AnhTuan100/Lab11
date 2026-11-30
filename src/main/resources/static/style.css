@@ -1,0 +1,487 @@
+:root {
+    font-family: Arial, sans-serif;
+    color: #233e35;
+    background: #f8f7f2;
+    font-size: 16px
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0
+}
+
+a {
+    color: inherit;
+    text-decoration: none
+}
+
+header {
+    padding: 24px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #dedfd5;
+    background: #fff
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: bold
+}
+
+.brand span {
+    display: block;
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    margin-top: 5px
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px
+}
+
+nav form {
+    margin: 0
+}
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 30px
+}
+
+h1 {
+    font: normal 46px/1.12 Georgia, serif;
+    margin: 20px 0
+}
+
+h2 {
+    font: normal 29px Georgia, serif
+}
+
+h3 {
+    font-size: 19px;
+    margin: 0 0 8px
+}
+
+p {
+    line-height: 1.6
+}
+
+.hero {
+    padding: 45px;
+    background: #e7ecdf;
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    border-radius: 4px
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold
+}
+
+.hero-mark {
+    font: italic 38px/1.3 Georgia, serif;
+    border-left: 1px solid #9eaf9a;
+    padding: 15px 35px;
+    color: #687c5c
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 30px 0 15px;
+    gap: 20px
+}
+
+.toolbar form, .inline {
+    display: flex;
+    gap: 8px
+}
+
+input, button, .button {
+    font: inherit;
+    padding: 12px 16px;
+    border: 1px solid #b8c4b6;
+    border-radius: 3px
+}
+
+input {
+    background: white;
+    max-width: 100%
+}
+
+button, .button {
+    background: #284f40;
+    color: white;
+    cursor: pointer
+}
+
+button:hover, .button:hover {
+    background: #396750
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: default
+}
+
+.link {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #284f40;
+    text-decoration: underline
+}
+
+.link:hover {
+    background: transparent
+}
+
+.grid {
+    display: grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap: 25px
+}
+
+.card {
+    background: #fff;
+    border: 1px solid #e0e2d9;
+    border-radius: 4px;
+    overflow: hidden
+}
+
+.cover {
+    background: #dce4d3;
+    min-height: 240px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-left: 10px solid #587356
+}
+
+.card:nth-child(3n+2) .cover {
+    background: #e9dfc9;
+    border-color: #9d7948
+}
+
+.card:nth-child(3n) .cover {
+    background: #dbe4e9;
+    border-color: #547384
+}
+
+.cover small {
+    font-size: 9px;
+    letter-spacing: 2px
+}
+
+.cover strong {
+    font: 30px/1.2 Georgia, serif;
+    max-width: 210px
+}
+
+.cover span {
+    font-size: 13px
+}
+
+.card-body {
+    padding: 22px
+}
+
+.card-body p {
+    margin: 5px 0 20px;
+    color: #68716a
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    gap: 10px
+}
+
+.price-row span, .muted {
+    font-size: 13px;
+    color: #68716a
+}
+
+.wide {
+    width: 100%
+}
+
+.notice {
+    background: #e7ecdf;
+    padding: 20px
+}
+
+.error {
+    background: #f8e2d9;
+    color: #8b3321
+}
+
+.table-wrap {
+    overflow: auto
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 25px 0
+}
+
+th, td {
+    text-align: left;
+    padding: 20px 12px;
+    border-bottom: 1px solid #dfe2d8
+}
+
+th {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px
+}
+
+td p {
+    font-size: 13px
+}
+
+.inline input {
+    width: 80px
+}
+
+.checkout {
+    display: flex;
+    justify-content: space-between;
+    gap: 25px;
+    margin: 30px 0
+}
+
+.checkout > div {
+    background: #e7ecdf;
+    padding: 25px;
+    min-width: 320px
+}
+
+.checkout h2 {
+    margin: 5px 0
+}
+
+.detail {
+    display: grid;
+    grid-template-columns:1fr 1.4fr;
+    gap: 65px;
+    margin-top: 35px
+}
+
+.detail .cover {
+    min-height: 460px
+}
+
+.detail .cover strong {
+    font-size: 45px
+}
+
+.confirmation {
+    max-width: 850px;
+    background: white;
+    padding: 40px;
+    margin: auto;
+    border: 1px solid #dfe2d8
+}
+
+code {
+    overflow-wrap: anywhere
+}
+
+footer {
+    padding: 45px 0 10px;
+    font-size: 12px;
+    color: #68716a
+}
+
+button:focus-visible, a:focus-visible, input:focus-visible {
+    outline: 3px solid #b28532;
+    outline-offset: 3px
+}
+
+@media (max-width: 750px) {
+    header, nav, .toolbar, .checkout {
+        flex-wrap: wrap
+    }
+
+    .grid {
+        grid-template-columns:1fr 1fr
+    }
+
+    .hero {
+        padding: 25px
+    }
+
+    .hero-mark {
+        display: none
+    }
+
+    h1 {
+        font-size: 35px
+    }
+
+    .detail {
+        grid-template-columns:1fr;
+        gap: 25px
+    }
+
+    .confirmation {
+        padding: 20px
+    }
+
+    main {
+        padding: 25px 18px
+    }
+}
+
+@media (max-width: 480px) {
+    .grid {
+        grid-template-columns:1fr
+    }
+
+    nav {
+        gap: 15px;
+        margin-top: 18px
+    }
+
+    .toolbar form {
+        width: 100%
+    }
+
+    .toolbar input {
+        min-width: 0
+    }
+
+    .checkout > div {
+        min-width: 0;
+        width: 100%
+    }
+}
+
+h1, h2, .brand, .cover strong, .hero-mark {
+    font-family: "Segoe UI", Arial, sans-serif
+}
+
+.hero-mark {
+    font-style: normal
+}
+
+.cover strong {
+    font-weight: 600
+}
+
+.login-page {
+    max-width: 540px;
+    padding: 48px 20px;
+}
+
+.login-card {
+    padding: 36px;
+    background: #fff;
+    border: 1px solid #dfe2d8;
+    border-top: 4px solid #284f40;
+    border-radius: 6px;
+}
+
+.login-card h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    font-weight: 600;
+}
+
+.login-intro {
+    margin: 0 0 28px;
+    color: #58655d;
+}
+
+.login-form {
+    display: grid;
+    gap: 20px;
+}
+
+.login-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.login-form input {
+    width: 100%;
+    min-height: 48px;
+}
+
+.login-form input::placeholder {
+    color: #68716a;
+}
+
+.login-form button {
+    min-height: 48px;
+    font-weight: 600;
+}
+
+.login-card .notice {
+    padding: 14px 16px;
+    font-size: 14px;
+    border-radius: 3px;
+}
+
+.login-demo {
+    margin-top: 28px;
+    padding: 18px;
+    background: #edf1e8;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.login-demo dl {
+    margin: 12px 0 0;
+}
+
+.login-demo dl > div {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    margin-top: 8px;
+}
+
+.login-demo dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.login-back {
+    display: block;
+    margin-top: 24px;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 24px 16px;
+    }
+
+    .login-card {
+        padding: 24px;
+    }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Giỏ hàng')}"></head>
+<body>
+<header th:replace="~{layout :: header}"></header>
+<main><p class="eyebrow">TỦ SÁCH CỦA BẠN</p>
+    <h1>Giỏ hàng</h1>
+    <p class="notice error" th:if="${error}" th:text="${error}" role="alert"></p>
+    <p class="notice" th:if="${cart.isEmpty()}">Giỏ hàng đang trống. Hãy chọn một cuốn sách bạn muốn đọc.</p>
+    <div class="table-wrap" th:unless="${cart.isEmpty()}">
+        <table>
+            <thead>
+            <tr>
+                <th>Sách</th>
+                <th>Số lượng</th>
+                <th>Thành tiền</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${cart}">
+                <td><strong th:text="${item.productName}"></strong>
+                    <p th:text="${#numbers.formatDecimal(item.product.price.number, 0, 'POINT', 0, 'COMMA')} + ' ₫ / cuốn'"></p>
+                </td>
+                <td>
+                    <form class="inline" th:action="@{/cart/update}" method="post"><input type="hidden" name="item"
+                                                                                          th:value="${item.id}"><input
+                            aria-label="Số lượng" type="number" name="quantity" min="1" max="99"
+                            th:value="${item.quantity.amount}">
+                        <button>Cập nhật</button>
+                    </form>
+                </td>
+                <td th:text="${#numbers.formatDecimal(item.price.number, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></td>
+                <td>
+                    <form th:action="@{/cart/remove}" method="post"><input type="hidden" name="item"
+                                                                           th:value="${item.id}">
+                        <button class="link">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+    <section class="checkout"><a href="/">← Tiếp tục chọn sách</a>
+        <div><p>Tổng tiền</p>
+            <h2 th:text="${#numbers.formatDecimal(total.number, 0, 'POINT', 0, 'COMMA')} + ' ₫'"></h2>
+            <p>Thanh toán tiền mặt mô phỏng cho bài tập.</p>
+            <form th:unless="${cart.isEmpty()}" th:action="@{/checkout}" method="post"><input type="hidden" name="token"
+                                                                                              th:value="${token}">
+                <button>Xác nhận đặt hàng</button>
+            </form>
+            <p class="muted">Tài khoản demo · student / Bookstore123!</p></div>
+    </section>
+</main>
+</body>
+</html>

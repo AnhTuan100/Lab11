@@ -1,0 +1,15 @@
+# Kết quả build
+/target/
+/bookstore-*.jar
+
+# Dữ liệu H2 cục bộ
+/data/
+/data-backup/
+
+# Log
+*.log
+
+# Cấu hình IDE
+.idea/
+.vscode/
+*.iml
